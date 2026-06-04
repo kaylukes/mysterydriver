@@ -4,8 +4,7 @@ import _thread
 
 
 class ChargingDisplay:
-
-    charge_disp_indices = {
+    segment_pins = {
         0: (0, 1),
         1: (0, 2),
         2: (0, 3),
@@ -64,7 +63,6 @@ class ChargingDisplay:
         self.hz = hz
         self.delay = 1 / hz
 
-        # immutable frame (thread-safe snapshot)
         self.frame = frozenset()
 
         self._running = True
@@ -89,7 +87,6 @@ class ChargingDisplay:
 
         segments = set()
 
-        # hundreds digit (only supports 1)
         if digit_1 == 1:
             segments.update(self.digits_1[1])
 
@@ -116,7 +113,7 @@ class ChargingDisplay:
             p.init(Pin.IN)
 
     def _scan_once(self):
-        frame = self.frame  # atomic snapshot
+        frame = self.frame 
 
         if not frame:
             self._all_off()
@@ -129,7 +126,7 @@ class ChargingDisplay:
         for idx in frame:
             self._all_off()
 
-            hi, lo = self.charge_disp_indices[idx]
+            hi, lo = self.segment_pins[idx]
 
             self.pins[hi].init(Pin.OUT)
             self.pins[hi].value(1)
