@@ -104,6 +104,10 @@ class ChargingDisplay:
     def clear(self):
         self.frame = frozenset()
 
+    def stop(self):
+        self._running = False
+        self._all_off()
+
     # ------------------------
     # Internal driver
     # ------------------------
@@ -143,12 +147,9 @@ class ChargingDisplay:
             self._scan_once()
             time.sleep(self.delay)
 
-    def stop(self):
-        self._running = False
-        self._all_off()
-
-cd = ChargingDisplay([11, 12, 13, 14, 15], hz=100)
-while True:
-    for i in range(1, 101):
-        cd.display_value(i, i%2 == 0, i%3 == 0)
-        time.sleep(0.1)
+# Example code
+#cd = ChargingDisplay([11, 12, 13, 14, 15], hz=100)
+#while True:
+#    for i in range(101):
+#        cd.display_value(i, True, False)
+#        time.sleep(0.1)
